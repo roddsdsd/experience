@@ -20,6 +20,10 @@ Acordado en la entrevista del 2026-12-06.
 | Q12 | Acceso a datos | SQLAlchemy (síncrono) + Alembic. |
 | Q13 | Desarrollo | Contra una rama de Neon dedicada. Sin Postgres local. |
 | Q14 | Imágenes | Incluidas desde la v1, guardadas en Cloudflare R2. |
+| Q15 | Repositorio | GitHub privado: `roddsdsd/experience`. |
+| Q16 | antislop | Modo `during`: se aplica mientras se escribe. |
+| Q17 | Cuentas | El autor ya tiene cuentas de Neon y Cloudflare. |
+| Q18 | Entorno | En Windows se desarrolla en WSL2 (Ubuntu), con el repositorio en `~/experience`. |
 
 ## Arquitectura
 
@@ -94,4 +98,10 @@ Cada fase termina con un entregable comprobable y se registra en `Actividad/`.
 1. **CPU del plan gratuito de Workers con FastAPI:** se resuelve en la fase 0.
 2. **Cuenta de Cloudflare:** R2 y Zero Trust (Access) pueden pedir un método de pago aunque el uso sea gratuito. Se comprueba en la fase 0.
 3. **SQLAlchemy síncrono a través de Hyperdrive:** compatibilidad del driver por confirmar en la fase 0.
-4. **OneDrive y Git:** la carpeta del proyecto está dentro de OneDrive. La sincronización puede bloquear o corromper archivos de `.git`. Si da problemas, se mueve el repositorio fuera de OneDrive; GitHub ya cubre la copia de seguridad.
+4. ~~**OneDrive y Git**~~ **Resuelto (2026-12-06):** el desarrollo pasa a WSL (`~/experience`), fuera de OneDrive.
+
+## Resultados de la fase 0
+
+- **Windows nativo:** `pywrangler dev` falla ([workers-py#299](https://github.com/cloudflare/workers-py/issues/299)). Se desarrolla en WSL (decisión Q18).
+- **WSL, en local:** FastAPI arranca en el runtime de Workers. HTTP 200: 0,11 s en la primera petición y unos 0,012 s en las siguientes.
+- **Pendiente:** medir la CPU en Cloudflare (requiere `wrangler login`), Neon a través de Hyperdrive con SQLAlchemy síncrono, y si R2 y Access piden tarjeta.

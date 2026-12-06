@@ -14,5 +14,7 @@ El plan completo (decisiones, arquitectura, roadmap, glosario) está en [Constru
 
 ## Entorno
 
-- Proyecto multiplataforma (Windows, macOS, Linux). Finales de línea LF, forzados por `.gitattributes`.
+- Se desarrolla en Linux o macOS. En Windows, dentro de WSL2 con el repositorio en `~/experience`: `pywrangler` no funciona en Windows nativo (workers-py#299). La copia en OneDrive de Windows queda retirada; la fuente de verdad es GitHub.
+- Finales de línea LF, forzados por `.gitattributes`.
+- En WSL, uv y Node están en `~/.local/bin` y `~/.local/node/bin` (los instala `Construcción/entorno/preparar-linux.sh`).
 - Preparar una máquina nueva: [Construcción/Nueva-maquina.md](Construcción/Nueva-maquina.md).
