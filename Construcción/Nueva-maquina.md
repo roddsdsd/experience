@@ -16,7 +16,7 @@ La versión de Python la fija el proyecto (`.python-version`, a partir de la fas
 ## 2. Clonar
 
 ```bash
-git clone <url-del-repositorio> experience
+git clone https://github.com/roddsdsd/experience.git
 cd experience
 ```
 
