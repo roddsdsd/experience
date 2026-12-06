@@ -7,6 +7,7 @@ Pasos para continuar el desarrollo en otra computadora, con Windows, macOS o Lin
 | Herramienta | Para qué | Instalación |
 |---|---|---|
 | Git | control de versiones | https://git-scm.com |
+| GitHub CLI | acceso al repositorio privado (`gh auth login`) | https://cli.github.com |
 | Node.js 22+ | `npx skills`, `wrangler` | https://nodejs.org |
 | uv | Python y dependencias | https://docs.astral.sh/uv/ |
 | Claude Code | agente de desarrollo | https://claude.com/claude-code |
