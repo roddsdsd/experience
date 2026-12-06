@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "experience-fase0",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["python_workers"]
+}
