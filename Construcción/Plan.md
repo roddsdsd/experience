@@ -95,7 +95,7 @@ Cada fase termina con un entregable comprobable y se registra en `Actividad/`.
 
 ## Riesgos abiertos
 
-1. **CPU del plan gratuito de Workers con FastAPI:** se resuelve en la fase 0.
+1. **CPU del plan gratuito de Workers con FastAPI:** **confirmado (2026-12-06).** FastAPI sin base de datos cabe (4–8 ms), pero leer de Neon con SQLAlchemy cuesta 15–22 ms frente a 10 ms. Pendiente de decisión del autor.
 2. **Cuenta de Cloudflare:** R2 y Zero Trust (Access) pueden pedir un método de pago aunque el uso sea gratuito. Se comprueba en la fase 0.
 3. **SQLAlchemy síncrono a través de Hyperdrive:** compatibilidad del driver por confirmar en la fase 0.
 4. ~~**OneDrive y Git**~~ **Resuelto (2026-12-06):** el desarrollo pasa a WSL (`~/experience`), fuera de OneDrive.
@@ -108,4 +108,5 @@ Cada fase termina con un entregable comprobable y se registra en `Actividad/`.
 - **Hyperdrive:** configuración `experience-desarrollo` contra la rama `desarrollo`, enlazada a la prueba como `HYPERDRIVE`.
 - **SQLAlchemy síncrono + pg8000 a través de Hyperdrive:** funciona desplegado. `GET /fila` devuelve la fila sembrada, también con 10 peticiones simultáneas (con `asyncio.Lock` y `NullPool`). Resuelve el riesgo 3.
 - **En local** la misma ruta falla al abrir la conexión con Neon desde `wrangler dev` (`OSError: [Errno 29] I/O error`). Pendiente de investigar antes de la fase 1.
-- **Pendiente:** la CPU medida en Cloudflare, y si R2 y Access piden tarjeta.
+- **CPU en Cloudflare (`wrangler tail`):** `/` gasta 4–8 ms en caliente. `/fila` gasta 15–22 ms en caliente y 1280–1425 ms en un isolate nuevo, con 1,6–3,2 s de tiempo total. El plan gratuito permite 10 ms por petición, con margen solo para excesos ocasionales. **La lectura de Neon no cabe en el plan gratuito.** Riesgo 1 confirmado.
+- **Pendiente:** decidir cómo seguir (ver riesgo 1) y comprobar si R2 y Access piden tarjeta.
