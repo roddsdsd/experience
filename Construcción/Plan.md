@@ -104,4 +104,5 @@ Cada fase termina con un entregable comprobable y se registra en `Actividad/`.
 
 - **Windows nativo:** `pywrangler dev` falla ([workers-py#299](https://github.com/cloudflare/workers-py/issues/299)). Se desarrolla en WSL (decisión Q18).
 - **WSL, en local:** FastAPI arranca en el runtime de Workers. HTTP 200: 0,11 s en la primera petición y unos 0,012 s en las siguientes.
-- **Pendiente:** medir la CPU en Cloudflare (requiere `wrangler login`), Neon a través de Hyperdrive con SQLAlchemy síncrono, y si R2 y Access piden tarjeta.
+- **Neon:** proyecto `experience` (`orange-tooth-30053221`) en el plan gratuito, región `aws-eu-central-1`, Postgres 18. Ramas `produccion` (predeterminada) y `desarrollo`.
+- **Pendiente:** Neon a través de Hyperdrive con SQLAlchemy síncrono, la CPU medida en Cloudflare, y si R2 y Access piden tarjeta.
