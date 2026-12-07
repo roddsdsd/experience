@@ -106,4 +106,6 @@ Cada fase termina con un entregable comprobable y se registra en `Actividad/`.
 - **WSL, en local:** FastAPI arranca en el runtime de Workers. HTTP 200: 0,11 s en la primera petición y unos 0,012 s en las siguientes.
 - **Neon:** proyecto `experience` (`orange-tooth-30053221`) en el plan gratuito, región `aws-eu-central-1`, Postgres 18. Ramas `produccion` (predeterminada) y `desarrollo`.
 - **Hyperdrive:** configuración `experience-desarrollo` contra la rama `desarrollo`, enlazada a la prueba como `HYPERDRIVE`.
-- **Pendiente:** Neon a través de Hyperdrive con SQLAlchemy síncrono, la CPU medida en Cloudflare, y si R2 y Access piden tarjeta.
+- **SQLAlchemy síncrono + pg8000 a través de Hyperdrive:** funciona desplegado. `GET /fila` devuelve la fila sembrada, también con 10 peticiones simultáneas (con `asyncio.Lock` y `NullPool`). Resuelve el riesgo 3.
+- **En local** la misma ruta falla al abrir la conexión con Neon desde `wrangler dev` (`OSError: [Errno 29] I/O error`). Pendiente de investigar antes de la fase 1.
+- **Pendiente:** la CPU medida en Cloudflare, y si R2 y Access piden tarjeta.
