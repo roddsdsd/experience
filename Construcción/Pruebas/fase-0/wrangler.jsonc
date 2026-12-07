@@ -4,6 +4,13 @@
   "main": "src/main.py",
   "compatibility_date": "2026-12-06",
   "compatibility_flags": ["python_workers"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "experience-prueba",
+      "database_id": "ed085440-c749-41b3-a27c-b0c0b51ddbe5"
+    }
+  ],
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",

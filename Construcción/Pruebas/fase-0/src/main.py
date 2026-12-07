@@ -45,4 +45,11 @@ async def fila(req: Request):
         return leer_fila(req.scope["env"].HYPERDRIVE)
 
 
+@app.get("/fila-d1")
+async def fila_d1(req: Request):
+    db = req.scope["env"].DB
+    fila = await db.prepare("SELECT id, texto FROM prueba_fase0 WHERE id = ?").bind(1).first()
+    return fila
+
+
 Default = asgi.entrypoint(app)

@@ -109,4 +109,6 @@ Cada fase termina con un entregable comprobable y se registra en `Actividad/`.
 - **SQLAlchemy síncrono + pg8000 a través de Hyperdrive:** funciona desplegado. `GET /fila` devuelve la fila sembrada, también con 10 peticiones simultáneas (con `asyncio.Lock` y `NullPool`). Resuelve el riesgo 3.
 - **En local** la misma ruta falla al abrir la conexión con Neon desde `wrangler dev` (`OSError: [Errno 29] I/O error`). Pendiente de investigar antes de la fase 1.
 - **CPU en Cloudflare (`wrangler tail`):** `/` gasta 4–8 ms en caliente. `/fila` gasta 15–22 ms en caliente y 1280–1425 ms en un isolate nuevo, con 1,6–3,2 s de tiempo total. El plan gratuito permite 10 ms por petición, con margen solo para excesos ocasionales. **La lectura de Neon no cabe en el plan gratuito.** Riesgo 1 confirmado.
-- **Pendiente:** decidir cómo seguir (ver riesgo 1) y comprobar si R2 y Access piden tarjeta.
+- **D1 en lugar de Neon:** funciona en local y desplegado, con 130–200 ms de tiempo total. CPU: mediana de 9 ms y p90 de 12 ms; 8 de 30 lecturas pasan de 10 ms. FastAPI solo ya tiene una mediana de 5 ms. **Tampoco cabe con holgura.**
+- **R2:** exige activar una suscripción con un proceso de compra, aunque el uso sea gratuito. No se ha activado.
+- **Pendiente:** decisión del autor sobre la arquitectura. Access no se ha comprobado porque el autor propuso sustituirlo por una clave secreta.
