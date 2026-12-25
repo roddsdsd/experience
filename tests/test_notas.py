@@ -6,6 +6,7 @@ from experience.notas import (
     Nota,
     a_html,
     agrupar,
+    extracto,
     leer_formulario,
 )
 from experience.sesion import Rol
@@ -76,7 +77,7 @@ def test_los_enlaces_javascript_no_se_convierten():
 
 def test_markdown_comun_se_convierte():
     html = a_html("# Título\n\n- uno\n- dos\n\n> cita\n\n[enlace](https://ejemplo.org)")
-    assert "<h1>Título</h1>" in html
+    assert "<h2>Título</h2>" in html
     assert "<li>uno</li>" in html
     assert "<blockquote>" in html
     assert '<a href="https://ejemplo.org">enlace</a>' in html
@@ -105,3 +106,23 @@ def test_el_autor_ve_tambien_las_ocultas():
 
 def test_categorias_sin_notas_visibles_no_aparecen():
     assert agrupar([nota(1, "oculta", "Ideas", publicada=False)], Rol.LECTOR) == []
+
+
+def test_el_extracto_es_texto_plano_y_corto():
+    n = Nota(
+        id=1, titulo="t", categoria="", cuerpo_md="",
+        cuerpo_html=a_html("# Uno\n\nDos **tres** &amp; " + "x" * 300),
+        publicada=True, creada_en=AHORA, actualizada_en=AHORA,
+    )
+    texto = extracto(n)
+    assert texto.startswith("Uno Dos tres & x")
+    assert len(texto) <= 141
+    assert texto.endswith("…")
+
+
+def test_los_titulos_de_la_nota_bajan_un_nivel_para_no_competir_con_el_de_la_pagina():
+    html = a_html("# Uno\n\n## Dos\n\n###### Seis")
+    assert "<h1>" not in html
+    assert "<h2>Uno</h2>" in html
+    assert "<h3>Dos</h3>" in html
+    assert "<h6>Seis</h6>" in html

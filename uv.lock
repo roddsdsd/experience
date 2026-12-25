@@ -78,8 +78,6 @@ dependencies = [
 dev = [
     { name = "httpx" },
     { name = "pytest" },
-]
-workers = [
     { name = "workers-py" },
     { name = "workers-runtime-sdk" },
 ]
@@ -95,8 +93,6 @@ requires-dist = [
 dev = [
     { name = "httpx" },
     { name = "pytest" },
-]
-workers = [
     { name = "workers-py" },
     { name = "workers-runtime-sdk" },
 ]

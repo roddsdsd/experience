@@ -5,8 +5,7 @@ requires-python = ">=3.13"
 dependencies = ["fastapi", "jinja2", "markdown-it-py"]
 
 [dependency-groups]
-dev = ["pytest", "httpx"]
-workers = ["workers-py", "workers-runtime-sdk"]
+dev = ["pytest", "httpx", "workers-py", "workers-runtime-sdk"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
