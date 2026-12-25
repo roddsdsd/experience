@@ -18,3 +18,13 @@ uv run pywrangler dev
 ```
 
 Abre http://localhost:8787 y entra como autor en `/entrar` con la clave de `.dev.vars`.
+
+## Desplegar
+
+Cada push a `main` pasa las pruebas y despliega en Cloudflare con GitHub Actions (`.github/workflows/desplegar.yml`). La primera vez crea la base D1 `experience` y aplica las migraciones. Necesita tres secretos del repositorio (Settings > Secrets and variables > Actions):
+
+- `CLOUDFLARE_API_TOKEN`: token con la plantilla «Edit Cloudflare Workers» y el permiso Account > D1 > Edit.
+- `CLOUDFLARE_ACCOUNT_ID`: el id de la cuenta, en la portada de Workers & Pages.
+- `CLAVE_AUTOR`: la clave para entrar como autor, de al menos 32 caracteres.
+
+Sin ellos, el despliegue se salta con un aviso y las pruebas se ejecutan igual.

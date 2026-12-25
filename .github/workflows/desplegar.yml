@@ -1,0 +1,78 @@
+# Pruebas en cada push y pull request; despliegue en Cloudflare con cada push a main (decisión Q6).
+# El despliegue se salta, con un aviso, mientras falten los secretos del repositorio.
+name: Pruebas y despliegue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: despliegue-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest
+
+  desplegar:
+    needs: pruebas
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLAVE_AUTOR: ${{ secrets.CLAVE_AUTOR }}
+    steps:
+      - name: Comprobar los secretos
+        id: secretos
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLAVE_AUTOR" ]; then
+            echo "::warning::No se despliega: faltan CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID o CLAVE_AUTOR en los secretos del repositorio."
+            echo "listos=no" >> "$GITHUB_OUTPUT"
+          elif [ "${#CLAVE_AUTOR}" -lt 32 ]; then
+            echo "::error::CLAVE_AUTOR necesita al menos 32 caracteres."
+            exit 1
+          else
+            echo "listos=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.secretos.outputs.listos == 'si'
+        uses: actions/checkout@v4
+      - if: steps.secretos.outputs.listos == 'si'
+        uses: astral-sh/setup-uv@v6
+      - if: steps.secretos.outputs.listos == 'si'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Crea la base D1 la primera vez y pone su id en wrangler.jsonc solo para este despliegue.
+      - name: Preparar la base D1
+        if: steps.secretos.outputs.listos == 'si'
+        run: |
+          buscar_id() { npx --yes wrangler@4 d1 list --json | jq -r '.[] | select(.name == "experience") | .uuid'; }
+          id="$(buscar_id)"
+          if [ -z "$id" ]; then
+            npx --yes wrangler@4 d1 create experience --location weur
+            id="$(buscar_id)"
+          fi
+          test -n "$id"
+          sed -i "s/00000000-0000-0000-0000-000000000000/$id/" wrangler.jsonc
+          npx --yes wrangler@4 d1 migrations apply experience --remote
+
+      - name: Desplegar el Worker
+        if: steps.secretos.outputs.listos == 'si'
+        run: uv run pywrangler deploy
+
+      - name: Guardar la clave del autor
+        if: steps.secretos.outputs.listos == 'si'
+        run: printf '%s' "$CLAVE_AUTOR" | npx --yes wrangler@4 secret put CLAVE_AUTOR
