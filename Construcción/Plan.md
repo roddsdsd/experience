@@ -25,6 +25,18 @@ Acordado en la entrevista del 2026-12-06.
 | Q17 | Cuentas | El autor ya tiene cuentas de Neon y Cloudflare. |
 | Q18 | Entorno | En Windows se desarrolla en WSL2 (Ubuntu), con el repositorio en `~/experience`. |
 
+## Pizarra (rama `pizarra-notas`, 2026-12-25)
+
+Pedido del autor: «lo principal es reconocer los roles, solo yo soy autor, el resto son lectores. Basta con una pizarra que muestre o categorice (a mi control) las notas como post its y los despliegue en modales».
+
+Lo que hace la rama, pendiente de que el autor lo acepte:
+
+- **Q10 pasa a una pizarra:** en vez de una lista cronológica, las notas se agrupan por la categoría que escribe el autor. Cada categoría tiene su color de papel. Cada post-it abre un modal con la nota; sin JavaScript, enlaza a `/notas/{id}`.
+- **Q11 pasa a una clave secreta:** el autor entra en `/entrar` con `CLAVE_AUTOR` (secreto del Worker, al menos 32 caracteres). La sesión es una cookie firmada con HMAC-SHA256, `HttpOnly`, `Secure` y `SameSite=Strict`, válida 30 días. Cambiar la clave cierra todas las sesiones. Sin clave configurada, nadie es autor. Cloudflare Access se puede poner delante de `/admin` más adelante sin tocar el código.
+- **Q9 se mantiene:** cada nota está publicada u oculta. El lector solo ve las publicadas.
+- **Datos en D1:** la pizarra usa la interfaz `Repositorio`. Hoy la implementa D1, que funciona en `wrangler dev` y cuesta menos CPU que Neon (entradas 25 y 26 de la actividad). Volver a Neon es escribir otro adaptador. **La decisión de arquitectura sigue abierta.**
+- El Markdown se convierte al guardar (markdown-it, sin HTML crudo) para no gastar CPU en cada lectura.
+
 ## Arquitectura
 
 ```
@@ -80,6 +92,10 @@ Acordado en la entrevista del 2026-12-06.
 - **Autor:** la única persona que escribe. Se identifica mediante Cloudflare Access.
 - **Lector:** cualquier visitante. Solo lee.
 - **Panel:** zona `/admin`, protegida, donde el autor gestiona entradas e imágenes.
+- **Nota:** unidad de la pizarra. Título, categoría, cuerpo Markdown y estado publicada u oculta.
+- **Categoría:** etiqueta libre que el autor pone a cada nota. Agrupa los post-its. Vacía, la nota va a «Sin categoría».
+- **Pizarra:** página principal. Muestra las notas visibles como post-its, por categoría.
+- **Oculta:** nota que solo ve el autor (el borrador de la pizarra).
 
 ## Roadmap
 
