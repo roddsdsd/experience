@@ -1,0 +1,13 @@
+[project]
+name = "experience"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["fastapi", "jinja2", "markdown-it-py"]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+workers = ["workers-py", "workers-runtime-sdk"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
